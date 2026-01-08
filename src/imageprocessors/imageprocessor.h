@@ -1,21 +1,23 @@
 #pragma once
 
-#include <opencv2/highgui/highgui.hpp>
+#include <opencv2/core.hpp>
+#include <opencv2/highgui.hpp>
 
 namespace ImageProcessors {
 
 // Abstract Base Class for image processors which implement the canny edge
 // detection algorithm.
 class ImageProcessor {
- protected:
+protected:
   // OpenCV Objects.
   // Input matrix contains the input image
   cv::Mat input_;
   // Output matrix will contain the output image.
   cv::Mat output_;
 
- public:
+public:
   ImageProcessor() {}
+  virtual ~ImageProcessor() {}
 
   // Note that input matrices are assumed to be 8 bit 1 channel grayscale.
   virtual void LoadImage(cv::Mat &input);
@@ -44,4 +46,4 @@ class ImageProcessor {
   // Execute all stages as quickly as possible
   virtual void Canny();
 };
-}
+} // namespace ImageProcessors

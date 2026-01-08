@@ -1,14 +1,14 @@
 #pragma once
 #define __CL_ENABLE_EXCEPTIONS
 
+#include "cl.hpp"
+#include "imageprocessor.h"
 #include <fstream>
 #include <iostream>
 #include <iterator>
+#include <opencv2/highgui.hpp>
+#include <opencv2/imgproc.hpp>
 #include <vector>
-#include <opencv2/highgui/highgui.hpp>
-#include <opencv2/imgproc/imgproc.hpp>
-#include "cl.hpp"
-#include "imageprocessor.h"
 
 namespace ImageProcessors {
 
@@ -45,10 +45,10 @@ class OpenclImageProcessor : public ImageProcessor {
   // Private Methods
 
   // nextBuff returns a reference to the next buffer that should be modified.
-  inline cl::Buffer& NextBuff() { return buffers_[buffer_index_]; }
+  inline cl::Buffer &NextBuff() { return buffers_[buffer_index_]; }
 
   // prevBuff returns a reference to the previous buffer that was modified.
-  inline cl::Buffer& PrevBuff() { return buffers_[buffer_index_ ^ 1]; }
+  inline cl::Buffer &PrevBuff() { return buffers_[buffer_index_ ^ 1]; }
 
   // Advance the buffer. Note there's only two, so right now it just swaps
   // to the other buffer.
@@ -57,7 +57,7 @@ class OpenclImageProcessor : public ImageProcessor {
   // returns the "desirable" device. If a discrete GPU is detected, then it
   // will be preferred over integrated graphics. If devices is empty, then the
   // this will throw std::out_of_range.
-  cl::Device& GetBestDevice();
+  cl::Device &GetBestDevice();
 
   // Return the relative path to the cpu or gpu  kernel given a filename
   // e.g. KernelPath("mykernel.cl", true); // returns: kernels/gpu/mykerne.cl
@@ -67,7 +67,7 @@ class OpenclImageProcessor : public ImageProcessor {
   cl::Kernel LoadKernel(std::string filename, std::string kernel_name,
                         bool use_gpu);
 
- public:
+public:
   // If use_gpu is true, this image processor will attempt to use the GPU
   OpenclImageProcessor(bool use_gpu = true);
 
@@ -75,7 +75,7 @@ class OpenclImageProcessor : public ImageProcessor {
   void DeviceInfo();
 
   // Loads image. Note that input is assumed to be 8 bit 1 channel grayscale.
-  void LoadImage(cv::Mat& input);
+  void LoadImage(cv::Mat &input);
 
   // Block until all other operations are complete and then return the cv::Mat
   // corresponding to the output of previously enqueued operations.
@@ -101,4 +101,4 @@ class OpenclImageProcessor : public ImageProcessor {
   void Canny();
 };
 
-}
+} // namespace ImageProcessors

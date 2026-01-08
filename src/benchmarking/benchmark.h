@@ -1,13 +1,12 @@
 #pragma once
 
-#include <string>
-#include <vector>
-#include <opencv2/highgui/highgui.hpp>
 #include "autotimer.h"
 #include "imageprocessor.h"
+#include <opencv2/highgui.hpp>
+#include <string>
+#include <vector>
 
-namespace Benchmarking
-{
+namespace Benchmarking {
 // Stores basic information about an input image
 struct InputImage {
   std::string filename;
@@ -44,21 +43,19 @@ class Benchmark {
   void RunFullAlogirithm();
   void RunComponents();
 
- public:
+public:
   // Construct a new benchmark using one image and one image processor.
   // title: The name of the benchmark which will appear when results are output.
   // processor: An image processor to benchmark
   // path: The path to the image file
   // input: InputImage object relating to the image to run on
   // iterations: The number of times to perform the full algorithm.
-  Benchmark(std::string title, std::shared_ptr<ImageProcessors::ImageProcessor> processor,
+  Benchmark(std::string title,
+            std::shared_ptr<ImageProcessors::ImageProcessor> processor,
             std::string path, InputImage input, int iterations)
-      : processor_(processor),
-        input_(input),
-        path_(path),
-        title_(title),
+      : processor_(processor), input_(input), path_(path), title_(title),
         iterations_(iterations) {
-    image_ = cv::imread(path_ + input_.filename, CV_LOAD_IMAGE_GRAYSCALE);
+    image_ = cv::imread(path_ + input_.filename, cv::IMREAD_GRAYSCALE);
   }
 
   // Runs the full algorithm multiple times to find the average and standard
@@ -71,5 +68,4 @@ class Benchmark {
   // return the set of results.
   ResultSet Results() { return results_; }
 };
-}
-
+} // namespace Benchmarking

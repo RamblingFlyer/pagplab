@@ -1,26 +1,22 @@
-#include <algorithm>
-#include <opencv2/highgui/highgui.hpp>
 #include "serialimageprocessor.h"
+#include <algorithm>
+#include <opencv2/core.hpp>
+#include <opencv2/highgui.hpp>
 
 namespace ImageProcessors {
 
 namespace {
-using std::min;
 using std::max;
+using std::min;
 
 // Image convolution kernels used for canny edge detection
-const float gaus[3][3] = { {0.0625, 0.125, 0.0625},
-                           {0.1250, 0.250, 0.1250},
-                           {0.0625, 0.125, 0.0625} };
+const float gaus[3][3] = {
+    {0.0625, 0.125, 0.0625}, {0.1250, 0.250, 0.1250}, {0.0625, 0.125, 0.0625}};
 
-const int sobx[3][3] = { {-1, 0, 1},
-                         {-2, 0, 2},
-                         {-1, 0, 1} };
+const int sobx[3][3] = {{-1, 0, 1}, {-2, 0, 2}, {-1, 0, 1}};
 
-const int soby[3][3] = { {-1, -2, -1},
-                         { 0,  0,  0},
-                         { 1,  2,  1} };
-}
+const int soby[3][3] = {{-1, -2, -1}, {0, 0, 0}, {1, 2, 1}};
+} // namespace
 
 // Contructor
 SerialImageProcessor::SerialImageProcessor() {}
@@ -125,7 +121,7 @@ void SerialImageProcessor::Sobel(cv::Mat data, cv::Mat out, cv::Mat theta) {
         theta.data[pos] = 90;
       } else if (angle <= 15 * PI / 8) {
         theta.data[pos] = 135;
-      } else  { // (angle <= 16*PI/8)
+      } else { // (angle <= 16*PI/8)
         theta.data[pos] = 0;
       }
     }
@@ -158,65 +154,63 @@ void SerialImageProcessor::NonMaxSuppression(cv::Mat data, cv::Mat out,
       const size_t NW = (row - 1) * cols + (col - 1);
 
       switch (theta.data[POS]) {
-        // A gradient angle of 0 degrees = an edge that is North/South
-        // Check neighbors to the East and West
-        case 0:
-          // supress me if my neighbor has larger magnitude
-          if (data.data[POS] <= data.data[E] ||
-              data.data[POS] <= data.data[W]) {
-            out.data[POS] = 0;
-          }
-          // otherwise, copy my value to the output buffer
-          else {
-            out.data[POS] = data.data[POS];
-          }
-          break;
-
-        // A gradient angle of 45 degrees = an edge that is NW/SE
-        // Check neighbors to the NE and SW
-        case 45:
-          // supress me if my neighbor has larger magnitude
-          if (data.data[POS] <= data.data[NE] ||
-              data.data[POS] <= data.data[SW]) {
-            out.data[POS] = 0;
-          }
-          // otherwise, copy my value to the output buffer
-          else {
-            out.data[POS] = data.data[POS];
-          }
-          break;
-
-        // A gradient angle of 90 degrees = an edge that is E/W
-        // Check neighbors to the North and South.
-        case 90:
-          // supress me if my neighbor has larger magnitude
-          if (data.data[POS] <= data.data[N] ||
-              data.data[POS] <= data.data[S]) {
-            out.data[POS] = 0;
-          }
-          // otherwise, copy my value to the output buffer
-          else {
-            out.data[POS] = data.data[POS];
-          }
-          break;
-
-        // A gradient angle of 135 degrees = an edge that is NE/SW
-        // Check neighbors to the NW and SE
-        case 135:
-          // supress me if my neighbor has larger magnitude
-          if (data.data[POS] <= data.data[NW] ||
-              data.data[POS] <= data.data[SE]) {
-            out.data[POS] = 0;
-          }
-          // otherwise, copy my value to the output buffer
-          else {
-            out.data[POS] = data.data[POS];
-          }
-          break;
-
-        default:
+      // A gradient angle of 0 degrees = an edge that is North/South
+      // Check neighbors to the East and West
+      case 0:
+        // supress me if my neighbor has larger magnitude
+        if (data.data[POS] <= data.data[E] || data.data[POS] <= data.data[W]) {
+          out.data[POS] = 0;
+        }
+        // otherwise, copy my value to the output buffer
+        else {
           out.data[POS] = data.data[POS];
-          break;
+        }
+        break;
+
+      // A gradient angle of 45 degrees = an edge that is NW/SE
+      // Check neighbors to the NE and SW
+      case 45:
+        // supress me if my neighbor has larger magnitude
+        if (data.data[POS] <= data.data[NE] ||
+            data.data[POS] <= data.data[SW]) {
+          out.data[POS] = 0;
+        }
+        // otherwise, copy my value to the output buffer
+        else {
+          out.data[POS] = data.data[POS];
+        }
+        break;
+
+      // A gradient angle of 90 degrees = an edge that is E/W
+      // Check neighbors to the North and South.
+      case 90:
+        // supress me if my neighbor has larger magnitude
+        if (data.data[POS] <= data.data[N] || data.data[POS] <= data.data[S]) {
+          out.data[POS] = 0;
+        }
+        // otherwise, copy my value to the output buffer
+        else {
+          out.data[POS] = data.data[POS];
+        }
+        break;
+
+      // A gradient angle of 135 degrees = an edge that is NE/SW
+      // Check neighbors to the NW and SE
+      case 135:
+        // supress me if my neighbor has larger magnitude
+        if (data.data[POS] <= data.data[NW] ||
+            data.data[POS] <= data.data[SE]) {
+          out.data[POS] = 0;
+        }
+        // otherwise, copy my value to the output buffer
+        else {
+          out.data[POS] = data.data[POS];
+        }
+        break;
+
+      default:
+        out.data[POS] = data.data[POS];
+        break;
       }
     }
   }
@@ -255,4 +249,4 @@ void SerialImageProcessor::HysteresisThresholding(cv::Mat data, cv::Mat out) {
   }
 }
 
-}
+} // namespace ImageProcessors

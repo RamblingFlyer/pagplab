@@ -1,6 +1,7 @@
-#include <cmath>
-#include <opencv2/highgui/highgui.hpp>
+#pragma once
 #include "imageprocessor.h"
+#include <cmath>
+#include <opencv2/highgui.hpp>
 
 namespace ImageProcessors {
 
@@ -8,7 +9,7 @@ namespace ImageProcessors {
 // OpenCV does not support running each stage in isolation, so those methods
 // do nothing.
 class CvImageProcessor : public ImageProcessor {
- public:
+public:
   CvImageProcessor();
 
   // Run OpenCV's canny edge detection algorithm
@@ -21,4 +22,4 @@ class CvImageProcessor : public ImageProcessor {
   virtual void NonMaxSuppression() {}
   virtual void HysteresisThresholding() {}
 };
-}
+} // namespace ImageProcessors
