@@ -14,6 +14,7 @@ subdirs(src/benchmarking)
 
 # copy the kernels and images to the binary directory
 file(COPY "${PROJECT_SOURCE_DIR}/src/kernels" DESTINATION "${PROJECT_SOURCE_DIR}/bin")
+file(COPY "${PROJECT_SOURCE_DIR}/src/kernels" DESTINATION "${PROJECT_SOURCE_DIR}")
 file(COPY "${PROJECT_SOURCE_DIR}/images" DESTINATION "${PROJECT_SOURCE_DIR}/bin")
 
 # executables should go in /bin

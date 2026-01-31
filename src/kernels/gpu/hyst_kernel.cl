@@ -3,8 +3,8 @@
 // out: image output data (8B1C)
 __kernel void hyst_kernel(__global uchar *data,
                            __global uchar *out,
-                                    size_t rows,
-                                    size_t cols)
+                                     int rows,
+                                     int cols)
 {
 	// Establish our high and low thresholds as floats
 	float lowThresh = 10;

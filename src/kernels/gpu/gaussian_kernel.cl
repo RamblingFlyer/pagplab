@@ -11,8 +11,8 @@ __constant float gaus[3][3] = { {0.0625, 0.125, 0.0625},
 // out: image output data (8B1C)
 __kernel void gaussian_kernel(__global uchar *data,
                               __global uchar *out,
-                                       size_t rows,
-                                       size_t cols)
+                                        int rows,
+                                        int cols)
 {
     int sum = 0;
     size_t g_row = get_global_id(0);

@@ -5,8 +5,8 @@
 __kernel void non_max_supp_kernel(__global uchar *data,
                                   __global uchar *out,
                                   __global uchar *theta,
-                                           size_t rows,
-                                           size_t cols)
+                                             int rows,
+                                             int cols)
 {
     // These variables are offset by one to avoid seg. fault errors
     // As such, this kernel ignores the outside ring of pixels

@@ -15,8 +15,8 @@ __constant int soby[3][3] = { {-1,-2,-1},
 __kernel void sobel_kernel(__global uchar *data,
                            __global uchar *out,
                            __global uchar *theta,
-                                    size_t rows,
-                                    size_t cols)
+                                     int rows,
+                                     int cols)
 {
     // collect sums separately. we're storing them into floats because that
     // is what hypot and atan2 will expect.
